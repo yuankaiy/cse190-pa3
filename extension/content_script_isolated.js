@@ -31,6 +31,7 @@ async function main() {
         }  
     }
 
+    // remove any selectors that are exceptions for this host
     for (const cosmeticRule of cosmeticRules) {
         for (const [host, exceptionSelectors] of Object.entries(cosmeticRule.exceptionsByHost || [])) {
             if (hostMatches(location.hostname, host)) {
