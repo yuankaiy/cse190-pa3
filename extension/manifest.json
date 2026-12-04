@@ -5,6 +5,13 @@
   "version": "0.1",
   "background": {"service_worker": "background.js"},
   "permissions": ["declarativeNetRequest", "storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["surrogates/*"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
   "content_scripts": [
     {"matches": ["http://*/*", "https://*/*"], "js": ["content_script_isolated.js"], "run_at": "document_start"},
     {"matches": ["http://*/*", "https://*/*"], "js": ["content_script_main.js"], "run_at": "document_start", "world": "MAIN"}
