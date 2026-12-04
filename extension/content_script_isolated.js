@@ -31,6 +31,16 @@ async function main() {
         }  
     }
 
+    for (const cosmeticRule of cosmeticRules) {
+        for (const [host, exceptionSelectors] of Object.entries(cosmeticRule.exceptionsByHost || [])) {
+            if (hostMatches(location.hostname, host)) {
+                for (const exceptionSelector of exceptionSelectors) {
+                    selectors.delete(exceptionSelector);
+                }
+            }
+        }
+    }
+
     const css = [...selectors].map((selector) => `${selector} { display: none !important; }`).join("\n");
 
     const style = document.createElement("style");
